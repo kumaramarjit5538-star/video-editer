@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Video Splitter</title>
+<link rel="stylesheet" href="style.css">
+<script src="coi-serviceworker.js"></script>
+</head>
+<body>
+<header class="top"><h1>Video Splitter</h1><p>Split long videos into parts. Nothing leaves your device.</p></header>
+
+<!-- Upload + duration -->
+<section id="upload" class="wrap">
+  <label class="drop" for="file"><b id="fileName">Choose a video</b><span>MP4, MKV or MOV</span></label>
+  <input id="file" type="file" accept="video/*,.mkv" hidden>
+  <p class="lbl">Length of each part</p>
+  <div id="pills" class="pills"></div>
+  <button id="startBtn" class="btn solid" disabled>Split video</button>
+  <div id="prog" class="prog" hidden><div class="bar"><i id="barFill"></i></div><span id="status">Starting…</span></div>
+</section>
+
+<!-- Results feed -->
+<main id="feed" class="wrap feed" hidden></main>
+
+<!-- Player -->
+<div id="player" class="modal" hidden>
+  <div class="sheet">
+    <button class="x" data-close>Close</button>
+    <video id="pv" controls playsinline></video>
+    <div class="row"><button id="pEdit" class="btn">Edit</button><button id="pDl" class="btn solid">Download</button></div>
+  </div>
+</div>
+
+<!-- Editor -->
+<div id="editor" class="modal" hidden>
+  <div class="sheet">
+    <button class="x" data-close>Close</button>
+    <div id="stage" class="stage"><video id="ev" playsinline muted loop></video><div id="ov" class="ov"></div></div>
+    <div class="panel">
+      <label>Text<input id="tText" type="text" placeholder="Type text overlay"></label>
+      <div class="grid2">
+        <label>Colour<input id="tColor" type="color" value="#ffffff"></label>
+        <label>Background<select id="tPill"><option value="none">None</option><option value="black">Black pill</option><option value="white">White pill</option></select></label>
+      </div>
+      <label>Font size<input id="tSize" type="range" min="20" max="120" value="48"></label>
+      <p class="hint">Drag the text on the preview to position it.</p>
+      <label>Trim start <output id="oS">0:00</output><input id="trS" type="range" min="0" step="0.1" value="0"></label>
+      <label>Trim end <output id="oE">0:00</output><input id="trE" type="range" min="0" step="0.1" value="0"></label>
+      <div class="seg" id="ratios"><button data-r="16:9" class="on">Original 16:9</button><button data-r="9:16">Vertical 9:16</button><button data-r="1:1">Square 1:1</button></div>
+      <div class="seg" id="fits"><button data-f="cover" class="on">Zoom to fill</button><button data-f="contain">Fit</button></div>
+      <label>Brightness<input id="aBr" type="range" min="-50" max="50" value="0"></label>
+      <label>Contrast<input id="aCo" type="range" min="50" max="150" value="100"></label>
+      <label class="chk"><input id="aBw" type="checkbox"> Black &amp; white</label>
+      <div class="prog" id="eprog" hidden><div class="bar"><i id="eFill"></i></div><span>Rendering…</span></div>
+      <div class="row"><button id="eSave" class="btn">Save to feed</button><button id="eDl" class="btn solid">Download</button></div>
+    </div>
+  </div>
+</div>
+
+<footer>Created by Aman Kumar</footer>
+<script src="config.js"></script>
+<script src="https://unpkg.com/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js" crossorigin="anonymous"></script>
+<script src="script.js"></script>
+</body>
+</html>
